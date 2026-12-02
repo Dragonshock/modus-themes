@@ -595,7 +595,7 @@ represents."
 (define-obsolete-variable-alias 'modus-vivendi-tritanopia-palette 'modus-themes-vivendi-tritanopia-palette "5.0.0")
 
 (defconst modus-themes-common-palette-mappings
-  '((fringe bg-dim)
+  '((fringe bg-main)
     (fg-region fg-main)
     (fg-mode-line-active fg-main)
 
@@ -630,8 +630,8 @@ represents."
 
     (fg-line-number-inactive fg-dim)
     (fg-line-number-active fg-main)
-    (bg-line-number-inactive bg-dim)
-    (bg-line-number-active bg-active)
+    (bg-line-number-inactive bg-main)
+    (bg-line-number-active bg-inactive)
 
     ;; Link mappings
 
@@ -864,9 +864,9 @@ represents."
      (bg-hl-line          "#dae5ec")
      (bg-region           "#bdbdbd")
 
-     (bg-mode-line-active        "#c8c8c8")
+     (bg-mode-line-active        bg-main)
      (border-mode-line-active    "#5a5a5a")
-     (bg-mode-line-inactive      "#e6e6e6")
+     (bg-mode-line-inactive      bg-dim)
      (fg-mode-line-inactive      "#585858")
      (border-mode-line-inactive  "#a3a3a3")
 
@@ -1191,9 +1191,9 @@ exists in the palette and is associated with a HEX-VALUE.")
      (bg-hl-line          "#f1d5d0")
      (bg-region           "#c2bcb5")
 
-     (bg-mode-line-active        "#cab9b2")
+     (bg-mode-line-active        bg-main)
      (border-mode-line-active    "#545454")
-     (bg-mode-line-inactive      "#dfd9cf")
+     (bg-mode-line-inactive      bg-dim)
      (fg-mode-line-inactive      "#585858")
      (border-mode-line-inactive  "#a59a94")
 
@@ -1517,9 +1517,9 @@ exists in the palette and is associated with a HEX-VALUE.")
      (bg-hl-line          "#dae5ec")
      (bg-region           "#bdbdbd")
 
-     (bg-mode-line-active        "#d0d6ff")
+     (bg-mode-line-active        bg-main)
      (border-mode-line-active    "#4f4f74")
-     (bg-mode-line-inactive      "#e6e6e6")
+     (bg-mode-line-inactive      bg-dim)
      (fg-mode-line-inactive      "#585858")
      (border-mode-line-inactive  "#a3a3a3")
 
@@ -1845,9 +1845,9 @@ exists in the palette and is associated with a HEX-VALUE.")
      (bg-hl-line          "#dfeaec")
      (bg-region           "#bdbdbd")
 
-     (bg-mode-line-active        "#afe0f2")
+     (bg-mode-line-active        bg-main)
      (border-mode-line-active    "#2f4f44")
-     (bg-mode-line-inactive      "#e6e6e6")
+     (bg-mode-line-inactive      bg-dim)
      (fg-mode-line-inactive      "#585858")
      (border-mode-line-inactive  "#a3a3a3")
 
@@ -2171,9 +2171,9 @@ exists in the palette and is associated with a HEX-VALUE.")
      (bg-hl-line          "#2f3849")
      (bg-region           "#5a5a5a")
 
-     (bg-mode-line-active        "#505050")
+     (bg-mode-line-active        bg-main)
      (border-mode-line-active    "#959595")
-     (bg-mode-line-inactive      "#2d2d2d")
+     (bg-mode-line-inactive      bg-dim)
      (fg-mode-line-inactive      "#969696")
      (border-mode-line-inactive  "#606060")
 
@@ -2497,9 +2497,9 @@ exists in the palette and is associated with a HEX-VALUE.")
      (bg-hl-line          "#303a6f")
      (bg-region           "#555a66")
 
-     (bg-mode-line-active        "#484d67")
+     (bg-mode-line-active        bg-main)
      (border-mode-line-active    "#979797")
-     (bg-mode-line-inactive      "#292d48")
+     (bg-mode-line-inactive      bg-dim)
      (fg-mode-line-inactive      "#969696")
      (border-mode-line-inactive  "#606270")
 
@@ -2823,9 +2823,9 @@ exists in the palette and is associated with a HEX-VALUE.")
      (bg-hl-line          "#2f3849")
      (bg-region           "#5a5a5a")
 
-     (bg-mode-line-active        "#2a2a6a")
+     (bg-mode-line-active        bg-main)
      (border-mode-line-active    "#8080a7")
-     (bg-mode-line-inactive      "#2d2d2d")
+     (bg-mode-line-inactive      bg-dim)
      (fg-mode-line-inactive      "#969696")
      (border-mode-line-inactive  "#606060")
 
@@ -3149,9 +3149,9 @@ exists in the palette and is associated with a HEX-VALUE.")
      (bg-hl-line          "#2f3849")
      (bg-region           "#5a5a5a")
 
-     (bg-mode-line-active        "#003c52")
+     (bg-mode-line-active        bg-main)
      (border-mode-line-active    "#5f8fb4")
-     (bg-mode-line-inactive      "#2d2d2d")
+     (bg-mode-line-inactive      bg-dim)
      (fg-mode-line-inactive      "#969696")
      (border-mode-line-inactive  "#606060")
 
@@ -4610,7 +4610,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(margin ((,c :background ,bg-main :foreground ,fg-main)))
     `(scroll-bar ((,c :background ,bg-main :foreground ,border)))
     `(tool-bar ((,c :background ,bg-dim :foreground ,fg-main)))
-    `(vertical-border ((,c :foreground ,border)))
+    `(vertical-border ((,c :foreground ,bg-inactive)))
 ;;;;; basic and/or ungrouped styles
     `(abbrev-table-name ((,c :inherit modus-themes-heading-1)))
     `(appt-notification ((,c :inherit modus-themes-bold :foreground ,modeline-err)))
@@ -7350,7 +7350,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(whitespace-tab ((,c :background ,bg-space :foreground ,fg-space)))
     `(whitespace-trailing ((,c :background ,bg-space-err)))
 ;;;;; window-divider-mode
-    `(window-divider ((,c :foreground ,border)))
+    `(window-divider ((,c :foreground ,bg-inactive)))
     `(window-divider-first-pixel ((,c :foreground ,bg-inactive)))
     `(window-divider-last-pixel ((,c :foreground ,bg-inactive)))
 ;;;;; window-tool-bar-mode
