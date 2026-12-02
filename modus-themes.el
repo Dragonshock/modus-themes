@@ -5181,7 +5181,7 @@ If COLOR is unspecified, then return :box unspecified."
       ((((type tty))
         :height 1.0 :background unspecified :foreground ,bg-active)
        (,c
-        :height 1 :background ,bg-active :foreground ,bg-active)))
+        :height 1 :background unspecified :foreground ,bg-active)))
 ;;;;; doom-modeline
     `(doom-modeline-bar ((,c :background ,blue))) ; special case like `centaur-tabs-active-bar-face'
     `(doom-modeline-bar-inactive ((,c :background ,border)))
@@ -5473,18 +5473,18 @@ If COLOR is unspecified, then return :box unspecified."
     `(flycheck-indicator-success ((,c :foreground ,info)))
     `(flycheck-indicator-warning ((,c :foreground ,warning)))
 ;;;;; flymake
-    `(flymake-end-of-line-diagnostics-face ((,c :inherit modus-themes-slant :underline ,border)))
+    `(flymake-end-of-line-diagnostics-face ((,c :inherit modus-themes-slant :height 0.85 :underline t)))
     `(flymake-error ((,c :underline (:style wave :color ,underline-err))))
     `(flymake-error-echo ((,c :foreground ,err)))
-    `(flymake-error-echo-at-eol ((,c :inherit modus-themes-slant :foreground ,err :height 0.9 :underline ,border)))
+    `(flymake-error-echo-at-eol ((,c :inherit modus-themes-slant :foreground ,err :height 0.85 :underline t)))
     `(flymake-error-fringe ((,c :background ,bg-prominent-err :foreground ,fg-prominent-err)))
     `(flymake-note ((,c :underline (:style wave :color ,underline-note))))
     `(flymake-note-echo ((,c :foreground ,info)))
-    `(flymake-note-echo-at-eol ((,c :inherit modus-themes-slant :foreground ,info :height 0.9 :underline ,border)))
+    `(flymake-note-echo-at-eol ((,c :inherit modus-themes-slant :foreground ,info :height 0.85 :underline t)))
     `(flymake-note-fringe ((,c :background ,bg-prominent-note :foreground ,fg-prominent-note)))
     `(flymake-warning ((,c :underline (:style wave :color ,underline-warning))))
     `(flymake-warning-echo ((,c :foreground ,warning)))
-    `(flymake-warning-echo-at-eol ((,c :inherit modus-themes-slant :foreground ,warning :height 0.9 :underline ,border)))
+    `(flymake-warning-echo-at-eol ((,c :inherit modus-themes-slant :foreground ,warning :height 0.85 :underline t)))
     `(flymake-warning-fringe ((,c :background ,bg-prominent-warning :foreground ,fg-prominent-warning)))
 ;;;;; flyspell
     `(flyspell-duplicate ((,c :underline (:style wave :color ,underline-warning))))
@@ -6228,17 +6228,13 @@ If COLOR is unspecified, then return :box unspecified."
     `(mode-line
       ((default :inherit modus-themes-ui-variable-pitch
                 :background ,bg-mode-line-active
-                :foreground ,fg-mode-line-active)
-       (((supports :box t))
-        ,@(modus-themes--box border-mode-line-active nil nil))
-       (t :underline ,border-mode-line-active)))
+                :foreground ,fg-mode-line-active
+                :box nil)))
     `(mode-line-active
       ((default :inherit modus-themes-ui-variable-pitch
                 :background ,bg-mode-line-active
-                :foreground ,fg-mode-line-active)
-       (((supports :box t))
-        ,@(modus-themes--box border-mode-line-active nil nil))
-       (t :underline ,border-mode-line-active)))
+                :foreground ,fg-mode-line-active
+                :box nil)))
     `(mode-line-buffer-id ((,c :inherit bold)))
     `(mode-line-emphasis ((,c :inherit italic :foreground ,modeline-info)))
     `(mode-line-highlight
@@ -6249,10 +6245,8 @@ If COLOR is unspecified, then return :box unspecified."
     `(mode-line-inactive
       ((default :inherit modus-themes-ui-variable-pitch
                 :background ,bg-mode-line-inactive
-                :foreground ,fg-mode-line-inactive)
-       (((supports :box t))
-        ,@(modus-themes--box border-mode-line-inactive nil nil))
-       (t :underline ,border-mode-line-inactive)))
+                :foreground ,fg-mode-line-inactive
+                :box nil)))
     `(mode-line-recursive-edit ((,c :inherit modus-themes-bold :foreground ,modeline-warning)))
 ;;;;; mood-line
     `(mood-line-modified ((,c :inherit modus-themes-slant)))
@@ -7011,7 +7005,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(telega-entity-type-mention ((,c :foreground ,type)))
     `(telega-entity-type-pre ((,c :inherit modus-themes-fixed-pitch :background ,bg-prose-code :foreground ,fg-prose-code)))
     `(telega-entity-type-spoiler ((,c :background ,fg-main :foreground ,fg-main)))
-    `(telega-msg-heading ((,c :background ,bg-inactive)))
+    `(telega-msg-heading ((,c :background ,bg-main)))
     `(telega-msg-self-title ((,c :inherit modus-themes-bold)))
     `(telega-root-heading ((,c :background ,bg-inactive)))
     `(telega-secret-title ((,c :foreground ,warning)))
